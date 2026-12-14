@@ -1,0 +1,11 @@
+.app {
+    display: grid;
+    grid-template-areas:
+      "header header"
+      "main sidebar";
+    grid-template-columns: 1fr 300px;
+  }
+  
+  .app-header { grid-area: header; }
+  .app-main { grid-area: main; }
+  .app-sidebar { grid-area: sidebar; }

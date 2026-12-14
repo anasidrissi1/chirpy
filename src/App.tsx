@@ -1,13 +1,13 @@
 import { Header } from "./components/Header";
 import { Feed } from "./components/Feed";
+import { Layout } from "./components/Layout";
 import { posts } from "./data/seed";
 
 function App() {
   return (
-    <main>
-      <Header />
+    <Layout header={<Header />} sidebar={<p>Qui suivre</p>}>
       <Feed posts={posts} />
-    </main>
+    </Layout>
   );
 }
 
