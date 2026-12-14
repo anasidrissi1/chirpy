@@ -1,10 +1,4 @@
-export interface User {
-    id: string;
-    username: string;
-    displayName: string;
-    avatarUrl: string;
-    bio: string;
-  }
+import type { User } from "../types";
   
   interface UserInfoProps {
     displayName: string;
