@@ -1,11 +1,54 @@
-.app {
+:root {
+    --bg-color: #f7f9f9;
+    --surface-color: #ffffff;
+    --text-primary: #0f1419;
+    --text-secondary: #536471;
+    --border-color: #eff3f4;
+    --accent-color: #1d9bf0;
+  }
+  
+  * {
+    box-sizing: border-box;
+  }
+  
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    margin: 0;
+    line-height: 1.5;
+  }
+  
+  .app {
     display: grid;
     grid-template-areas:
       "header header"
       "main sidebar";
     grid-template-columns: 1fr 300px;
+    gap: 1.5rem;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 1rem;
   }
   
-  .app-header { grid-area: header; }
-  .app-main { grid-area: main; }
-  .app-sidebar { grid-area: sidebar; }
+  .app-header {
+    grid-area: header;
+  }
+  
+  .app-main {
+    grid-area: main;
+  }
+  
+  .app-sidebar {
+    grid-area: sidebar;
+  }
+  
+  .avatar {
+    border-radius: 50%;
+    object-fit: cover;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  

@@ -3,6 +3,7 @@ import { PostHeader } from "./PostHeader";
 import { PostBody } from "./PostBody";
 import { PostImage } from "./PostImage";
 import { PostActions } from "./PostActions";
+import "./PostCard.css";
 
 interface PostCardProps {
   post: Post;
@@ -10,7 +11,7 @@ interface PostCardProps {
 
 export function PostCard({ post }: PostCardProps) {
   return (
-    <article>
+    <article className="post-card">
       <PostHeader author={post.author} createdAt={post.createdAt} />
       <PostBody content={post.content} />
       {post.kind === "image" && <PostImage imageUrl={post.imageUrl} />}
