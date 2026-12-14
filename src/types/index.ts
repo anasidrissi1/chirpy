@@ -1,16 +1,27 @@
 export interface User {
-    id: string;
-    username: string;
-    displayName: string;
-    avatarUrl: string; // chaîne vide = pas d'image
-    bio: string;
-  }
-  
-  export interface Post {
-    id: string;
-    author: User;
-    content: string;
-    createdAt: string; // date ISO 8601
-    likes: number;
-    comments: number;
-  }
+  id: string;
+  username: string;
+  displayName: string;
+  avatarUrl: string;
+  bio: string;
+}
+
+export interface BasePost {
+  id: string;
+  author: User;
+  content: string;
+  createdAt: string;
+  likes: number;
+  comments: number;
+}
+
+export interface TextPost extends BasePost {
+  kind: "text";
+}
+
+export interface ImagePost extends BasePost {
+  kind: "image";
+  imageUrl: string;
+}
+
+export type Post = TextPost | ImagePost;
