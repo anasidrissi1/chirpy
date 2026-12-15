@@ -7,7 +7,7 @@ import { posts as initialPosts, users } from "./data/seed";
 import type { Post } from "./types";
 
 function App() {
-  const [posts, setPosts] = useState<Post[]>(initialPosts);
+  const [posts] = useState<Post[]>(initialPosts);
 
   return (
     <Layout header={<Header />} sidebar={<WhoToFollow users={users} />}>
