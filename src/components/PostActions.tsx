@@ -1,13 +1,17 @@
 interface PostActionsProps {
-    likes: number;
-    comments: number;
-  }
-  
-  export function PostActions({ likes, comments }: PostActionsProps) {
-    return (
-      <div>
-        <button type="button">♥ {likes}</button>
-        <button type="button">💬 {comments}</button>
-      </div>
-    );
-  }
+  likes: number;
+  comments: number;
+  liked: boolean;
+  onToggleLike: () => void;
+}
+
+export function PostActions({ likes, comments, liked, onToggleLike }: PostActionsProps) {
+  return (
+    <div>
+      <button type="button" aria-pressed={liked} onClick={onToggleLike}>
+        ♥ {likes}
+      </button>
+      <button type="button">💬 {comments}</button>
+    </div>
+  );
+}

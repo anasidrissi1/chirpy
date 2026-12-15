@@ -7,15 +7,21 @@ import "./PostCard.css";
 
 interface PostCardProps {
   post: Post;
+  onToggleLike: () => void;
 }
 
-export function PostCard({ post }: PostCardProps) {
+export function PostCard({ post, onToggleLike }: PostCardProps) {
   return (
     <article className="post-card">
       <PostHeader author={post.author} createdAt={post.createdAt} />
       <PostBody content={post.content} />
       {post.kind === "image" && <PostImage imageUrl={post.imageUrl} />}
-      <PostActions likes={post.likes} comments={post.comments} />
+      <PostActions
+        likes={post.likes}
+        comments={post.comments}
+        liked={post.likedByMe}
+        onToggleLike={onToggleLike}
+      />
     </article>
   );
 }
