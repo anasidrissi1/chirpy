@@ -2,8 +2,9 @@ import { useState } from "react";
 import { Header } from "./components/Header";
 import { Feed } from "./components/Feed";
 import { Layout } from "./components/Layout";
+import { NewPostForm } from "./components/NewPostForm";
 import { WhoToFollow } from "./components/WhoToFollow";
-import { posts as initialPosts, users } from "./data/seed";
+import { currentUser, posts as initialPosts, users } from "./data/seed";
 import type { Post } from "./types";
 
 function App() {
@@ -23,8 +24,23 @@ function App() {
     );
   }
 
+  function handleCreate(content: string) {
+    const newPost: Post = {
+      id: crypto.randomUUID(),
+      kind: "text",
+      author: currentUser,
+      content,
+      createdAt: new Date().toISOString(),
+      likes: 0,
+      comments: 0,
+      likedByMe: false,
+    };
+    setPosts((prev) => [newPost, ...prev]);
+  }
+
   return (
     <Layout header={<Header />} sidebar={<WhoToFollow users={users} />}>
+      <NewPostForm onCreate={handleCreate} />
       <Feed posts={posts} onToggleLike={toggleLike} />
     </Layout>
   );
