@@ -1,28 +1,19 @@
+// Types alignés sur les réponses de l'API (chirpy-backend).
+
 export interface User {
   id: string;
   username: string;
   displayName: string;
-  avatarUrl: string;
   bio: string;
+  createdAt: string;
 }
 
-export interface BasePost {
+export interface Post {
   id: string;
   author: User;
   content: string;
   createdAt: string;
   likes: number;
-  comments: number;
   likedByMe: boolean;
+  bookmarkedByMe: boolean;
 }
-
-export interface TextPost extends BasePost {
-  kind: "text";
-}
-
-export interface ImagePost extends BasePost {
-  kind: "image";
-  imageUrl: string;
-}
-
-export type Post = TextPost | ImagePost;
