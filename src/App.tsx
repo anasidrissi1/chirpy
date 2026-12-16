@@ -6,11 +6,11 @@ import type { SortMode } from "./components/FeedToolbar";
 import { Layout } from "./components/Layout";
 import { NewPostForm } from "./components/NewPostForm";
 import { WhoToFollow } from "./components/WhoToFollow";
-import { currentUser, posts as initialPosts, users } from "./data/seed";
-import type { Post } from "./types";
+import { currentUser, users } from "./data/seed";
+import { usePosts } from "./hooks/usePosts";
 
 function App() {
-  const [posts, setPosts] = useState<Post[]>(initialPosts);
+  const { posts, loading, error } = usePosts();
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState<SortMode>("recent");
   const [following, setFollowing] = useState<string[]>([]);
@@ -23,40 +23,32 @@ function App() {
       : Date.parse(b.createdAt) - Date.parse(a.createdAt),
   );
 
-  function toggleLike(postId: string) {
-    setPosts((prev) =>
-      prev.map((p) =>
-        p.id === postId
-          ? {
-              ...p,
-              likedByMe: !p.likedByMe,
-              likes: p.likedByMe ? p.likes - 1 : p.likes + 1,
-            }
-          : p,
-      ),
-    );
-  }
-
-  function handleCreate(content: string) {
-    const newPost: Post = {
-      id: crypto.randomUUID(),
-      author: currentUser,
-      content,
-      createdAt: new Date().toISOString(),
-      likes: 0,
-      likedByMe: false,
-      bookmarkedByMe: false,
-    };
-    setPosts((prev) => [newPost, ...prev]);
-  }
-
-  function handleDelete(postId: string) {
-    setPosts((prev) => prev.filter((p) => p.id !== postId));
-  }
+  // v1 : création, like et suppression arrivent avec TanStack Query (partie 3).
+  function handleCreate() {}
+  function toggleLike() {}
+  function handleDelete() {}
 
   function toggleFollow(userId: string) {
     setFollowing((prev) =>
       prev.includes(userId) ? prev.filter((id) => id !== userId) : [...prev, userId],
+    );
+  }
+
+  let content;
+  if (loading) {
+    content = <p>Chargement…</p>;
+  } else if (error) {
+    content = <p role="alert">Erreur : {error.message}</p>;
+  } else if (visible.length === 0 && normalized !== "") {
+    content = <p>Aucun post ne contient « {query.trim()} »</p>;
+  } else {
+    content = (
+      <Feed
+        posts={visible}
+        currentUserId={currentUser.id}
+        onToggleLike={toggleLike}
+        onDelete={handleDelete}
+      />
     );
   }
 
@@ -69,16 +61,7 @@ function App() {
     >
       <NewPostForm onCreate={handleCreate} />
       <FeedToolbar query={query} onQueryChange={setQuery} sort={sort} onSortChange={setSort} />
-      {visible.length === 0 && normalized !== "" ? (
-        <p>Aucun post ne contient « {query.trim()} »</p>
-      ) : (
-        <Feed
-          posts={visible}
-          currentUserId={currentUser.id}
-          onToggleLike={toggleLike}
-          onDelete={handleDelete}
-        />
-      )}
+      {content}
     </Layout>
   );
 }
