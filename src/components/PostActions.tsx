@@ -15,12 +15,7 @@ export function PostActions({
 }: PostActionsProps) {
   return (
     <div className="post-actions">
-      <button
-        type="button"
-        aria-pressed={liked}
-        aria-label={liked ? "Retirer le like" : "Liker"}
-        onClick={onToggleLike}
-      >
+      <button type="button" aria-pressed={liked} onClick={onToggleLike}>
         ♥ {likes}
       </button>
       <button type="button" aria-pressed={bookmarked} onClick={onToggleBookmark}>
