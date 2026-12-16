@@ -1,27 +1,89 @@
+/* Carte d'un post : PostHeader, PostBody et PostActions vivent dedans. */
 .post-card {
-    background-color: var(--surface-color);
-    border: 1px solid var(--border-color);
-    border-radius: 12px;
-    padding: 1rem;
-    margin-bottom: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-5);
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow var(--duration) var(--ease);
+  animation: post-in 240ms var(--ease) both; /* apparition douce d'un post ajouté (jour 2) */
+}
+
+.post-card:hover {
+  box-shadow: var(--shadow-md);
+}
+
+@keyframes post-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
   }
-  
-  .post-image {
-    width: 100%;
-    max-height: 400px;
-    object-fit: cover;
-    border-radius: 10px;
-    margin-top: 0.75rem;
-  }
-  
+}
+
+/* --- PostHeader --- */
+.post-card__header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.post-card__meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.post-card__name {
+  font-weight: 500;
+}
+
+.post-card__sub {
+  font-size: 14px;
+  color: var(--c-text-muted);
+}
+
+/* --- PostBody --- */
+.post-card__body {
+  font-size: 16px;
+  white-space: pre-wrap; /* respecte les retours à la ligne saisis */
+  overflow-wrap: anywhere; /* coupe les URL et mots très longs */
+}
+
+/* --- Édition (TP3, E2) et boutons de l'auteur --- */
+.post-card__edit {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
 .post-card__edit textarea {
   width: 100%;
-  min-height: 4rem;
-  margin-top: 0.5rem;
+  min-height: 80px;
+  padding: var(--space-3);
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-md);
+  background: var(--c-bg);
+  resize: vertical;
+}
+
+.post-card__edit textarea:focus {
+  border-color: var(--c-accent);
+  background: var(--c-surface);
+}
+
+.post-card__edit textarea[aria-invalid="true"] {
+  border-color: var(--c-error);
 }
 
 .post-card__buttons {
   display: flex;
-  gap: 0.5rem;
-  margin-top: 0.5rem;
+  gap: var(--space-2);
+}
+
+.post-card__error {
+  font-size: 14px;
+  color: var(--c-error);
 }

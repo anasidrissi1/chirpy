@@ -9,12 +9,14 @@ interface PostHeaderProps {
 
 export function PostHeader({ author, createdAt }: PostHeaderProps) {
   return (
-    <header>
-      <Avatar user={author} size={40} />
-      <div>
-        <strong>{author.displayName}</strong> <span>@{author.username}</span>
+    <header className="post-card__header">
+      <Avatar user={author} size={44} />
+      <div className="post-card__meta">
+        <span className="post-card__name">{author.displayName}</span>
+        <span className="post-card__sub">
+          @{author.username} · <time dateTime={createdAt}>{formatRelativeTime(createdAt)}</time>
+        </span>
       </div>
-      <time dateTime={createdAt}>{formatRelativeTime(createdAt)}</time>
     </header>
   );
 }

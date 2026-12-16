@@ -54,9 +54,13 @@ function App() {
 
   let content;
   if (isPending) {
-    content = <p>Chargement…</p>;
+    content = <p className="feed-status">Chargement…</p>;
   } else if (error) {
-    content = <p role="alert">Erreur : {error.message}</p>;
+    content = (
+      <p className="feed-status feed-status--error" role="alert">
+        Erreur : {error.message}
+      </p>
+    );
   } else {
     content = <Feed posts={visible} currentUserId={currentUser?.id} emptyMessage={emptyMessage} />;
   }

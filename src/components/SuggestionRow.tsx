@@ -9,13 +9,18 @@ interface SuggestionRowProps {
 
 export function SuggestionRow({ user, following, onToggleFollow }: SuggestionRowProps) {
   return (
-    <div className="suggestion-row">
-      <Avatar user={user} />
-      <div className="suggestion-info">
-        <span className="display-name">{user.displayName}</span>
-        <span className="username">@{user.username}</span>
+    <div className="user-row">
+      <Avatar user={user} size={40} />
+      <div className="user-row__meta">
+        <span className="user-row__name">{user.displayName}</span>
+        <span className="user-row__handle">@{user.username}</span>
       </div>
-      <button type="button" aria-pressed={following} onClick={onToggleFollow}>
+      <button
+        type="button"
+        className="btn btn--outline btn--sm"
+        aria-pressed={following}
+        onClick={onToggleFollow}
+      >
         {following ? "Suivi" : "Suivre"}
       </button>
     </div>

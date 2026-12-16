@@ -1,4 +1,5 @@
 import type { User } from "../types";
+import "./Avatar.css";
 
 interface AvatarProps {
   user: User;
@@ -13,7 +14,11 @@ export function Avatar({ user, size = 48 }: AvatarProps) {
     .slice(0, 2);
 
   return (
-    <span className="avatar avatar--initials" style={{ width: size, height: size }} aria-hidden="true">
+    <span
+      className="avatar avatar--initials"
+      style={{ width: size, height: size, fontSize: size * 0.4 }}
+      aria-hidden="true"
+    >
       {initials}
     </span>
   );

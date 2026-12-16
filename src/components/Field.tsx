@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import "./Field.css";
 
 interface FieldProps {
   label: string;
@@ -10,12 +11,16 @@ interface FieldProps {
 export function Field({ label, hint, error, children }: FieldProps) {
   return (
     <div className="field">
-      <label>
-        <span>{label}</span>
+      <label className="field">
+        <span className="field__label">{label}</span>
         {children}
       </label>
-      {hint && <p className="field__hint">{hint}</p>}
-      {error && <p role="alert">{error}</p>}
+      {hint && !error && <p className="field__hint">{hint}</p>}
+      {error && (
+        <p className="field__error" role="alert">
+          {error}
+        </p>
+      )}
     </div>
   );
 }

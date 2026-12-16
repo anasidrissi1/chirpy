@@ -2,7 +2,7 @@ import { useState } from "react";
 import type { ChangeEvent, FormEvent, KeyboardEvent } from "react";
 import { MAX_POST_LENGTH, PostSchema } from "../schemas/post";
 import { Field } from "./Field";
-// import "./NewPostForm.css";
+import "./NewPostForm.css";
 
 interface NewPostFormProps {
   /** Appelé avec le contenu validé ; `onSuccess` vide le formulaire une fois le post enregistré. */
@@ -16,7 +16,7 @@ export function NewPostForm({ onCreate, pending = false, serverError = null }: N
   const [error, setError] = useState<string | null>(null);
 
   const remaining = MAX_POST_LENGTH - content.length;
-  const counterClass = remaining < 0 ? "is-over" : remaining < 20 ? "is-warning" : "";
+  const counterClass = `post-form__counter ${remaining < 0 ? "is-over" : remaining < 20 ? "is-warning" : ""}`;
 
   function publish() {
     if (pending) return;
@@ -50,6 +50,8 @@ export function NewPostForm({ onCreate, pending = false, serverError = null }: N
     <form className="post-form" onSubmit={handleSubmit} noValidate>
       <Field label="Votre message" hint={`${MAX_POST_LENGTH} caractères maximum`} error={error ?? serverError}>
         <textarea
+          className="post-form__input"
+          placeholder="Quoi de neuf ?"
           value={content}
           onChange={handleChange}
           onKeyDown={handleKeyDown}
@@ -57,8 +59,11 @@ export function NewPostForm({ onCreate, pending = false, serverError = null }: N
         />
       </Field>
       <div className="post-form__footer">
-        <span className={counterClass}>{remaining}</span>
-        <button type="submit" disabled={pending || content.trim().length === 0}>
+        <span className={counterClass}>
+          {remaining}
+          <span className="sr-only"> caractères restants</span>
+        </span>
+        <button type="submit" className="btn btn--primary" disabled={pending || content.trim().length === 0}>
           {pending ? "Envoi…" : "Poster"}
         </button>
       </div>

@@ -79,10 +79,15 @@ export function PostCard({ post, isMine }: PostCardProps) {
             />
           </Field>
           <div className="post-card__buttons">
-            <button type="submit" disabled={editPost.isPending}>
+            <button type="submit" className="btn btn--primary btn--sm" disabled={editPost.isPending}>
               {editPost.isPending ? "Enregistrement…" : "Enregistrer"}
             </button>
-            <button type="button" onClick={cancelEditing} disabled={editPost.isPending}>
+            <button
+              type="button"
+              className="btn btn--outline btn--sm"
+              onClick={cancelEditing}
+              disabled={editPost.isPending}
+            >
               Annuler
             </button>
           </div>
@@ -101,11 +106,12 @@ export function PostCard({ post, isMine }: PostCardProps) {
 
       {isMine && !editing && (
         <div className="post-card__buttons">
-          <button type="button" onClick={startEditing}>
+          <button type="button" className="btn btn--outline btn--sm" onClick={startEditing}>
             Modifier
           </button>
           <button
             type="button"
+            className="btn btn--ghost btn--sm"
             onClick={() => deletePost.mutate(post.id)}
             disabled={deletePost.isPending}
           >
@@ -114,7 +120,7 @@ export function PostCard({ post, isMine }: PostCardProps) {
         </div>
       )}
 
-      {actionError && <p role="alert">Erreur : {actionError.message}</p>}
+      {actionError && <p className="post-card__error" role="alert">Erreur : {actionError.message}</p>}
     </article>
   );
 }

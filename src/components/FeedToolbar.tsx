@@ -1,3 +1,5 @@
+import "./FeedToolbar.css";
+
 export type SortMode = "recent" | "popular" | "favorites";
 
 interface FeedToolbarProps {
@@ -7,33 +9,40 @@ interface FeedToolbarProps {
   onSortChange: (mode: SortMode) => void;
 }
 
+const MODES: { value: SortMode; label: string }[] = [
+  { value: "recent", label: "Récents" },
+  { value: "popular", label: "Populaires" },
+  { value: "favorites", label: "Favoris" },
+];
+
 export function FeedToolbar({ query, onQueryChange, sort, onSortChange }: FeedToolbarProps) {
   return (
     <div className="feed-toolbar">
-      <label htmlFor="feed-search" className="sr-only">
-        Rechercher dans le fil
-      </label>
-      <input
-        id="feed-search"
-        type="search"
-        value={query}
-        onChange={(e) => onQueryChange(e.target.value)}
-        placeholder="Rechercher"
-      />
-      <div>
-        <button type="button" aria-pressed={sort === "recent"} onClick={() => onSortChange("recent")}>
-          Récents
-        </button>
-        <button type="button" aria-pressed={sort === "popular"} onClick={() => onSortChange("popular")}>
-          Populaires
-        </button>
-        <button
-          type="button"
-          aria-pressed={sort === "favorites"}
-          onClick={() => onSortChange("favorites")}
-        >
-          Favoris
-        </button>
+      <div className="search">
+        <label htmlFor="feed-search" className="sr-only">
+          Rechercher dans le fil
+        </label>
+        <input
+          id="feed-search"
+          className="search__input"
+          type="search"
+          value={query}
+          onChange={(e) => onQueryChange(e.target.value)}
+          placeholder="Rechercher"
+        />
+      </div>
+      <div className="segmented" role="group" aria-label="Trier et filtrer">
+        {MODES.map((m) => (
+          <button
+            key={m.value}
+            type="button"
+            className="segmented__btn"
+            aria-pressed={sort === m.value}
+            onClick={() => onSortChange(m.value)}
+          >
+            {m.label}
+          </button>
+        ))}
       </div>
     </div>
   );
