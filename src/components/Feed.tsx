@@ -3,25 +3,19 @@ import { PostCard } from "./PostCard";
 
 interface FeedProps {
   posts: Post[];
-  currentUserId: string;
-  onToggleLike: (postId: string) => void;
-  onDelete: (postId: string) => void;
+  currentUserId: string | undefined;
+  emptyMessage?: string;
 }
 
-export function Feed({ posts, currentUserId, onToggleLike, onDelete }: FeedProps) {
+export function Feed({ posts, currentUserId, emptyMessage = "Aucun post pour l'instant" }: FeedProps) {
   if (posts.length === 0) {
-    return <p>Aucun post pour l'instant</p>;
+    return <p>{emptyMessage}</p>;
   }
 
   return (
     <section>
       {posts.map((post) => (
-        <PostCard
-          key={post.id}
-          post={post}
-          onToggleLike={() => onToggleLike(post.id)}
-          onDelete={post.author.id === currentUserId ? () => onDelete(post.id) : undefined}
-        />
+        <PostCard key={post.id} post={post} isMine={post.author.id === currentUserId} />
       ))}
     </section>
   );

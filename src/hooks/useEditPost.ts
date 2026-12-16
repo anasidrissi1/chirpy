@@ -1,0 +1,23 @@
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { apiFetch } from "../api/client";
+import type { Post } from "../types";
+import { POSTS_KEY } from "./usePosts";
+
+interface EditPostInput {
+  postId: string;
+  content: string;
+}
+
+export function useEditPost() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async ({ postId, content }: EditPostInput): Promise<Post> => {
+      const res = await apiFetch(`/posts/${postId}`, {
+        method: "PATCH",
+        body: JSON.stringify({ content }),
+      });
+      return res.json();
+    },
+    onSuccess: () => qc.invalidateQueries({ queryKey: POSTS_KEY }),
+  });
+}

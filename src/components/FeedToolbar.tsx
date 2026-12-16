@@ -1,4 +1,4 @@
-export type SortMode = "recent" | "popular";
+export type SortMode = "recent" | "popular" | "favorites";
 
 interface FeedToolbarProps {
   query: string;
@@ -26,6 +26,13 @@ export function FeedToolbar({ query, onQueryChange, sort, onSortChange }: FeedTo
         </button>
         <button type="button" aria-pressed={sort === "popular"} onClick={() => onSortChange("popular")}>
           Populaires
+        </button>
+        <button
+          type="button"
+          aria-pressed={sort === "favorites"}
+          onClick={() => onSortChange("favorites")}
+        >
+          Favoris
         </button>
       </div>
     </div>

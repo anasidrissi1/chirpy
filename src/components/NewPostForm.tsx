@@ -5,10 +5,13 @@ import { Field } from "./Field";
 // import "./NewPostForm.css";
 
 interface NewPostFormProps {
-  onCreate: (content: string) => void;
+  /** Appelé avec le contenu validé ; `onSuccess` vide le formulaire une fois le post enregistré. */
+  onCreate: (content: string, onSuccess: () => void) => void;
+  pending?: boolean;
+  serverError?: string | null;
 }
 
-export function NewPostForm({ onCreate }: NewPostFormProps) {
+export function NewPostForm({ onCreate, pending = false, serverError = null }: NewPostFormProps) {
   const [content, setContent] = useState("");
   const [error, setError] = useState<string | null>(null);
 
@@ -16,14 +19,14 @@ export function NewPostForm({ onCreate }: NewPostFormProps) {
   const counterClass = remaining < 0 ? "is-over" : remaining < 20 ? "is-warning" : "";
 
   function publish() {
+    if (pending) return;
     const res = PostSchema.safeParse({ content });
     if (!res.success) {
       setError(res.error.issues[0].message);
       return;
     }
-    onCreate(res.data.content);
-    setContent("");
     setError(null);
+    onCreate(res.data.content, () => setContent(""));
   }
 
   function handleSubmit(e: FormEvent<HTMLFormElement>) {
@@ -45,7 +48,7 @@ export function NewPostForm({ onCreate }: NewPostFormProps) {
 
   return (
     <form className="post-form" onSubmit={handleSubmit} noValidate>
-      <Field label="Votre message" hint={`${MAX_POST_LENGTH} caractères maximum`} error={error}>
+      <Field label="Votre message" hint={`${MAX_POST_LENGTH} caractères maximum`} error={error ?? serverError}>
         <textarea
           value={content}
           onChange={handleChange}
@@ -55,8 +58,8 @@ export function NewPostForm({ onCreate }: NewPostFormProps) {
       </Field>
       <div className="post-form__footer">
         <span className={counterClass}>{remaining}</span>
-        <button type="submit" disabled={content.trim().length === 0}>
-          Poster
+        <button type="submit" disabled={pending || content.trim().length === 0}>
+          {pending ? "Envoi…" : "Poster"}
         </button>
       </div>
     </form>

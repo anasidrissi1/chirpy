@@ -6,27 +6,41 @@ import type { SortMode } from "./components/FeedToolbar";
 import { Layout } from "./components/Layout";
 import { NewPostForm } from "./components/NewPostForm";
 import { WhoToFollow } from "./components/WhoToFollow";
-import { currentUser, users } from "./data/seed";
+import { useCreatePost } from "./hooks/useCreatePost";
+import { useCurrentUser } from "./hooks/useCurrentUser";
 import { usePosts } from "./hooks/usePosts";
 
 function App() {
-  const { posts, loading, error } = usePosts();
+  // Données serveur : uniquement via TanStack Query.
+  const { data: posts = [], isPending, error } = usePosts();
+  const { data: currentUser } = useCurrentUser();
+  const createPost = useCreatePost();
+
+  // État purement client.
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState<SortMode>("recent");
   const [following, setFollowing] = useState<string[]>([]);
 
+  // Valeurs dérivées des données du serveur.
   const normalized = query.trim().toLowerCase();
-  const filtered = posts.filter((p) => p.content.toLowerCase().includes(normalized));
+  const filtered = posts.filter(
+    (p) =>
+      p.content.toLowerCase().includes(normalized) && (sort !== "favorites" || p.bookmarkedByMe),
+  );
   const visible = [...filtered].sort((a, b) =>
     sort === "popular"
       ? b.likes - a.likes
       : Date.parse(b.createdAt) - Date.parse(a.createdAt),
   );
 
-  // v1 : création, like et suppression arrivent avec TanStack Query (partie 3).
-  function handleCreate() {}
-  function toggleLike() {}
-  function handleDelete() {}
+  // Suggestions : les auteurs du fil, sauf l'utilisateur connecté.
+  const suggestions = [...new Map(posts.map((p) => [p.author.id, p.author])).values()].filter(
+    (u) => u.id !== currentUser?.id,
+  );
+
+  function handleCreate(content: string, onSuccess: () => void) {
+    createPost.mutate(content, { onSuccess });
+  }
 
   function toggleFollow(userId: string) {
     setFollowing((prev) =>
@@ -34,32 +48,31 @@ function App() {
     );
   }
 
+  let emptyMessage = "Aucun post pour l'instant";
+  if (normalized !== "") emptyMessage = `Aucun post ne contient « ${query.trim()} »`;
+  else if (sort === "favorites") emptyMessage = "Aucun favori pour l'instant";
+
   let content;
-  if (loading) {
+  if (isPending) {
     content = <p>Chargement…</p>;
   } else if (error) {
     content = <p role="alert">Erreur : {error.message}</p>;
-  } else if (visible.length === 0 && normalized !== "") {
-    content = <p>Aucun post ne contient « {query.trim()} »</p>;
   } else {
-    content = (
-      <Feed
-        posts={visible}
-        currentUserId={currentUser.id}
-        onToggleLike={toggleLike}
-        onDelete={handleDelete}
-      />
-    );
+    content = <Feed posts={visible} currentUserId={currentUser?.id} emptyMessage={emptyMessage} />;
   }
 
   return (
     <Layout
-      header={<Header followingCount={following.length} />}
+      header={<Header followingCount={following.length} currentUser={currentUser} />}
       sidebar={
-        <WhoToFollow users={users} following={following} onToggleFollow={toggleFollow} />
+        <WhoToFollow users={suggestions} following={following} onToggleFollow={toggleFollow} />
       }
     >
-      <NewPostForm onCreate={handleCreate} />
+      <NewPostForm
+        onCreate={handleCreate}
+        pending={createPost.isPending}
+        serverError={createPost.error?.message}
+      />
       <FeedToolbar query={query} onQueryChange={setQuery} sort={sort} onSortChange={setSort} />
       {content}
     </Layout>

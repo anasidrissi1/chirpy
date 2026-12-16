@@ -14,3 +14,14 @@
     margin-top: 0.75rem;
   }
   
+.post-card__edit textarea {
+  width: 100%;
+  min-height: 4rem;
+  margin-top: 0.5rem;
+}
+
+.post-card__buttons {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
