@@ -25,7 +25,7 @@ function App() {
   const normalized = query.trim().toLowerCase();
   const filtered = posts.filter(
     (p) =>
-      p.content.toLowerCase().includes(normalized) && (sort !== "favorites" || p.bookmarkedByMe),
+      p.content.toLowerCase().includes(normalized) && (sort !== "favorites" || p.favoritedByMe),
   );
   const visible = [...filtered].sort((a, b) =>
     sort === "popular"

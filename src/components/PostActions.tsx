@@ -3,17 +3,17 @@ import "./PostActions.css";
 interface PostActionsProps {
   likes: number;
   liked: boolean;
-  bookmarked: boolean;
+  favorited: boolean;
   onToggleLike: () => void;
-  onToggleBookmark: () => void;
+  onToggleFavorite: () => void;
 }
 
 export function PostActions({
   likes,
   liked,
-  bookmarked,
+  favorited,
   onToggleLike,
-  onToggleBookmark,
+  onToggleFavorite,
 }: PostActionsProps) {
   return (
     <div className="post-actions">
@@ -22,11 +22,11 @@ export function PostActions({
       </button>
       <button
         type="button"
-        className="post-actions__btn post-actions__btn--bookmark"
-        aria-pressed={bookmarked}
-        onClick={onToggleBookmark}
+        className="post-actions__btn post-actions__btn--favorite"
+        aria-pressed={favorited}
+        onClick={onToggleFavorite}
       >
-        {bookmarked ? "★" : "☆"} Favori
+        {favorited ? "★" : "☆"} Favori
       </button>
     </div>
   );

@@ -3,7 +3,7 @@ import type { Post } from "../types";
 import { PostSchema } from "../schemas/post";
 import { useDeletePost } from "../hooks/useDeletePost";
 import { useEditPost } from "../hooks/useEditPost";
-import { useToggleBookmark } from "../hooks/useToggleBookmark";
+import { useToggleFavorite } from "../hooks/useToggleFavorite";
 import { useToggleLike } from "../hooks/useToggleLike";
 import { Field } from "./Field";
 import { PostHeader } from "./PostHeader";
@@ -18,7 +18,7 @@ interface PostCardProps {
 
 export function PostCard({ post, isMine }: PostCardProps) {
   const toggleLike = useToggleLike();
-  const toggleBookmark = useToggleBookmark();
+  const toggleFavorite = useToggleFavorite();
   const deletePost = useDeletePost();
   const editPost = useEditPost();
 
@@ -53,7 +53,7 @@ export function PostCard({ post, isMine }: PostCardProps) {
     );
   }
 
-  const actionError = toggleLike.error ?? toggleBookmark.error ?? deletePost.error;
+  const actionError = toggleLike.error ?? toggleFavorite.error ?? deletePost.error;
 
   return (
     <article className="post-card">
@@ -99,9 +99,9 @@ export function PostCard({ post, isMine }: PostCardProps) {
       <PostActions
         likes={post.likes}
         liked={post.likedByMe}
-        bookmarked={post.bookmarkedByMe}
+        favorited={post.favoritedByMe}
         onToggleLike={() => toggleLike.mutate(post.id)}
-        onToggleBookmark={() => toggleBookmark.mutate(post.id)}
+        onToggleFavorite={() => toggleFavorite.mutate(post.id)}
       />
 
       {isMine && !editing && (

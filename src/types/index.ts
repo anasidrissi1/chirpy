@@ -15,5 +15,5 @@ export interface Post {
   createdAt: string;
   likes: number;
   likedByMe: boolean;
-  bookmarkedByMe: boolean;
+  favoritedByMe: boolean;
 }

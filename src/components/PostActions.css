@@ -53,6 +53,6 @@
 }
 
 /* Favori actif (TP3, E3) */
-.post-actions__btn--bookmark[aria-pressed="true"] {
+.post-actions__btn--favorite[aria-pressed="true"] {
   color: var(--c-accent);
 }
