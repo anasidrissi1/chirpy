@@ -1,6 +1,6 @@
 import { useState } from "react";
 import type { FormEvent } from "react";
-import { Link, useLocation, useNavigate } from "react-router";
+import { Link, Navigate, useLocation, useNavigate } from "react-router";
 import type { Location } from "react-router";
 import { Field } from "../components/Field";
 import { Header } from "../components/Header";
@@ -9,7 +9,7 @@ import { useAuth } from "../context/AuthContext";
 import "./AuthPage.css";
 
 export function LoginPage() {
-  const { login } = useAuth();
+  const { status, login } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
   const from = (location.state as { from?: Location } | null)?.from?.pathname ?? "/feed";
@@ -18,6 +18,9 @@ export function LoginPage() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
+
+  // E3 : déjà connecté → on va directement à la page demandée (le fil par défaut).
+  if (status === "authed") return <Navigate to={from} replace />;
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();

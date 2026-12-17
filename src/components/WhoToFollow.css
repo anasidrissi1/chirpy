@@ -54,3 +54,13 @@
   font-size: 14px;
   color: var(--c-text-muted);
 }
+
+a.user-row__name {
+  color: inherit;
+  text-decoration: none;
+}
+
+a.user-row__name:hover {
+  color: var(--c-primary);
+  text-decoration: underline;
+}
