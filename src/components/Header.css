@@ -55,3 +55,9 @@
   background: var(--c-primary-soft);
   color: var(--c-primary);
 }
+
+/* Bonus 2 : NavLink pose la classe « active » sur le lien de la page courante */
+.header__link.active {
+  background: var(--c-accent-soft);
+  color: var(--c-accent);
+}

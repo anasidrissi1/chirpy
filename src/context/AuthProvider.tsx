@@ -1,7 +1,7 @@
 import { useEffect, useReducer } from "react";
 import type { ReactNode } from "react";
 import { useQueryClient } from "@tanstack/react-query";
-import { apiFetch, TOKEN_KEY } from "../api/client";
+import { apiFetch, LOGOUT_EVENT, TOKEN_KEY } from "../api/client";
 import type { User } from "../types";
 import { AuthContext } from "./AuthContext";
 import type { AuthAction, AuthState } from "./AuthContext";
@@ -42,6 +42,17 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       });
     return () => ctrl.abort();
   }, []);
+
+  // Bonus 1 : le serveur a refusé le token en cours de session → on repasse en anon.
+  useEffect(() => {
+    function handleLogout() {
+      localStorage.removeItem(TOKEN_KEY);
+      queryClient.clear();
+      dispatch({ type: "logout" });
+    }
+    window.addEventListener(LOGOUT_EVENT, handleLogout);
+    return () => window.removeEventListener(LOGOUT_EVENT, handleLogout);
+  }, [queryClient]);
 
   // login et register font la même chose : POST, puis { token, user }.
   async function authenticate(path: string, body: object) {
