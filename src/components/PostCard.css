@@ -87,3 +87,14 @@
   font-size: 14px;
   color: var(--c-error);
 }
+
+/* Lien vers le profil de l'auteur (jour 4, E2) */
+a.post-card__name {
+  color: inherit;
+  text-decoration: none;
+}
+
+a.post-card__name:hover {
+  color: var(--c-primary);
+  text-decoration: underline;
+}
