@@ -1,9 +1,8 @@
-import { getToken } from "./auth";
-
 const API_URL = import.meta.env.VITE_API_URL;
+export const TOKEN_KEY = "chirpy.token";
 
 export async function apiFetch(path: string, options: RequestInit = {}): Promise<Response> {
-  const token = getToken();
+  const token = localStorage.getItem(TOKEN_KEY); // lu à chaque appel, pas une fois au chargement
   const res = await fetch(`${API_URL}${path}`, {
     ...options,
     headers: {
