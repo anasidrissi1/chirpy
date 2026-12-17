@@ -49,3 +49,12 @@
     position: static;
   }
 }
+
+/* Pages sans barre latérale (connexion, profil) : une seule colonne centrée */
+.layout--single {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "header"
+    "main";
+  max-width: 720px;
+}

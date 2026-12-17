@@ -28,9 +28,30 @@
   color: var(--c-text-muted);
 }
 
-.header__user {
+.header__logo {
+  text-decoration: none;
+}
+
+.header__nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
   margin-left: auto;
+}
+
+.header__link {
+  padding: 6px var(--space-3);
+  border-radius: var(--radius-pill);
+  color: var(--c-text);
   font-size: 14px;
-  color: var(--c-text-muted);
-  text-align: right;
+  font-weight: 500;
+  text-decoration: none;
+  transition:
+    background-color var(--duration) var(--ease),
+    color var(--duration) var(--ease);
+}
+
+.header__link:hover {
+  background: var(--c-primary-soft);
+  color: var(--c-primary);
 }

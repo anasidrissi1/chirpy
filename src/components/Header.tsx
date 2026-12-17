@@ -1,25 +1,34 @@
-import type { User } from "../types";
+import { Link } from "react-router";
+import { useAuth } from "../context/AuthContext";
 import "./Header.css";
 
-interface HeaderProps {
-  followingCount: number;
-  currentUser: User | undefined;
-}
-
-export function Header({ followingCount, currentUser }: HeaderProps) {
+export function Header() {
+  const { user, logout } = useAuth();
   return (
-    <header className="header">
-      <span className="header__logo" aria-hidden="true">
+    <div className="header">
+      <Link to="/feed" className="header__logo" aria-label="Chirpy, accueil">
         C
-      </span>
+      </Link>
       <div>
         <h1 className="header__title">Chirpy</h1>
         <p className="header__tagline">Dites ce qui se passe.</p>
       </div>
-      <div className="header__user">
-        {currentUser && <p>Connecté en tant que @{currentUser.username}</p>}
-        <p>Vous suivez {followingCount} comptes</p>
-      </div>
-    </header>
+      <nav className="header__nav">
+        {user ? (
+          <>
+            <Link to={`/profile/${user.username}`} className="header__link">
+              @{user.username}
+            </Link>
+            <button type="button" className="btn btn--outline btn--sm" onClick={logout}>
+              Déconnexion
+            </button>
+          </>
+        ) : (
+          <Link to="/login" className="header__link">
+            Connexion
+          </Link>
+        )}
+      </nav>
+    </div>
   );
 }
